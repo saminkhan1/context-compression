@@ -1,0 +1,6 @@
+== SMOKE start 18:02:47
+gen-oolong-dev agent-final: 2 runs (effort=minimal, max_tokens=32000)
+gen-oolong-dev agent-llm-final: 2 runs (effort=minimal, max_tokens=32000)
+graded runs/smoke-v3/agent-final.jsonl
+graded runs/smoke-v3/agent-llm-final.jsonl
+== SMOKE done 18:36:14

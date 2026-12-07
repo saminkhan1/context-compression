@@ -1,0 +1,362 @@
+[
+ {
+  "note": "The delivery estimate turned out to be pure fiction.",
+  "gold": "late",
+  "got": "late",
+  "reasoning": 47
+ },
+ {
+  "note": "The desk was a gift that ended up being a belated one.",
+  "gold": "late",
+  "got": "late",
+  "reasoning": 51
+ },
+ {
+  "note": "Arrived long after I needed it.",
+  "gold": "late",
+  "got": "late",
+  "reasoning": 50
+ },
+ {
+  "note": "By the time the blender reached me, the trip was over.",
+  "gold": "late",
+  "got": "late",
+  "reasoning": 54
+ },
+ {
+  "note": "The holiday had passed before the box did.",
+  "gold": "late",
+  "got": "late",
+  "reasoning": 59
+ },
+ {
+  "note": "Kept refreshing the tracking page for weeks.",
+  "gold": "late",
+  "got": "late",
+  "reasoning": 71
+ },
+ {
+  "note": "The shipment crawled across the country.",
+  "gold": "late",
+  "got": "late",
+  "reasoning": 51
+ },
+ {
+  "note": "Patience tested: the monitor finally showed up a fortnight behind.",
+  "gold": "late",
+  "got": "late",
+  "reasoning": 35
+ },
+ {
+  "note": "They said two days; it took 9.",
+  "gold": "late",
+  "got": "late",
+  "reasoning": 63
+ },
+ {
+  "note": "We are 3 days past the date on the confirmation and nothing yet.",
+  "gold": "late",
+  "got": "late",
+  "reasoning": 59
+ },
+ {
+  "note": "Promised timing was nowhere near reality.",
+  "gold": "late",
+  "got": "late",
+  "reasoning": 46
+ },
+ {
+  "note": "Expected it before the weekend, got it the weekend after next.",
+  "gold": "late",
+  "got": "late",
+  "reasoning": 31
+ },
+ {
+  "note": "Unusable, the casing is split.",
+  "gold": "damaged",
+  "got": "damaged",
+  "reasoning": 38
+ },
+ {
+  "note": "The handle came away in my hand straight out of the box.",
+  "gold": "damaged",
+  "got": "damaged",
+  "reasoning": 44
+ },
+ {
+  "note": "Shards of plastic rolling around in the bag.",
+  "gold": "damaged",
+  "got": "damaged",
+  "reasoning": 42
+ },
+ {
+  "note": "Torn fabric and a missing button out of the box.",
+  "gold": "damaged",
+  "got": "damaged",
+  "reasoning": 32
+ },
+ {
+  "note": "Every plate in the set was chipped.",
+  "gold": "damaged",
+  "got": "damaged",
+  "reasoning": 25
+ },
+ {
+  "note": "The hinge was hanging off when it came out of the packaging.",
+  "gold": "damaged",
+  "got": "damaged",
+  "reasoning": 28
+ },
+ {
+  "note": "Opened the box to find the rug in two pieces.",
+  "gold": "damaged",
+  "got": "damaged",
+  "reasoning": 35
+ },
+ {
+  "note": "Water stains and a bent frame on arrival.",
+  "gold": "damaged",
+  "got": "damaged",
+  "reasoning": 38
+ },
+ {
+  "note": "The motor grinds and the housing is cracked.",
+  "gold": "damaged",
+  "got": "damaged",
+  "reasoning": 50
+ },
+ {
+  "note": "It looked like it had been dropped from a height.",
+  "gold": "damaged",
+  "got": "damaged",
+  "reasoning": 42
+ },
+ {
+  "note": "There is a deep gouge across the front.",
+  "gold": "damaged",
+  "got": "damaged",
+  "reasoning": 33
+ },
+ {
+  "note": "Bubbles in the screen and a cracked bezel.",
+  "gold": "damaged",
+  "got": "damaged",
+  "reasoning": 54
+ },
+ {
+  "note": "Not the edition I selected.",
+  "gold": "wrong",
+  "got": "wrong",
+  "reasoning": 28
+ },
+ {
+  "note": "Size on the tag is two sizes off from my order.",
+  "gold": "wrong",
+  "got": "wrong",
+  "reasoning": 50
+ },
+ {
+  "note": "Model on the box differs from my receipt.",
+  "gold": "wrong",
+  "got": "wrong",
+  "reasoning": 29
+ },
+ {
+  "note": "The set is missing the pieces I paid for and has others I didn't.",
+  "gold": "wrong",
+  "got": "wrong",
+  "reasoning": 38
+ },
+ {
+  "note": "What came is a cheap knockoff, not the brand listed.",
+  "gold": "wrong",
+  "got": "wrong",
+  "reasoning": 40
+ },
+ {
+  "note": "This belongs to a different customer, the name on the slip is not mine.",
+  "gold": "wrong",
+  "got": "wrong",
+  "reasoning": 45
+ },
+ {
+  "note": "Received a rug in green; my order clearly says black.",
+  "gold": "wrong",
+  "got": "wrong",
+  "reasoning": 31
+ },
+ {
+  "note": "Inside was a toaster; I bought a speaker.",
+  "gold": "wrong",
+  "got": "wrong",
+  "reasoning": 29
+ },
+ {
+  "note": "Picked the large one, they mailed the travel size.",
+  "gold": "wrong",
+  "got": "wrong",
+  "reasoning": 40
+ },
+ {
+  "note": "Got the women's version, I ordered the men's.",
+  "gold": "wrong",
+  "got": "wrong",
+  "reasoning": 32
+ },
+ {
+  "note": "The flavor is not the one I selected at all.",
+  "gold": "wrong",
+  "got": "wrong",
+  "reasoning": 40
+ },
+ {
+  "note": "I was expecting a monitor; this is a pack of batteries.",
+  "gold": "wrong",
+  "got": "wrong",
+  "reasoning": 25
+ },
+ {
+  "note": "The amount taken from my account doesn't match the price shown.",
+  "gold": "overcharged",
+  "got": "overcharged",
+  "reasoning": 31
+ },
+ {
+  "note": "I paid twice because the checkout page froze.",
+  "gold": "overcharged",
+  "got": "overcharged",
+  "reasoning": 48
+ },
+ {
+  "note": "Price on the page was lower than what went through.",
+  "gold": "overcharged",
+  "got": "overcharged",
+  "reasoning": 30
+ },
+ {
+  "note": "Member discount missing from the final total.",
+  "gold": "overcharged",
+  "got": "overcharged",
+  "reasoning": 44
+ },
+ {
+  "note": "Got hit with a surprise handling fee.",
+  "gold": "overcharged",
+  "got": "overcharged",
+  "reasoning": 59
+ },
+ {
+  "note": "My invoice lists an item I never ordered, and I paid for it.",
+  "gold": "overcharged",
+  "got": "overcharged",
+  "reasoning": 46
+ },
+ {
+  "note": "The total doubled after I confirmed.",
+  "gold": "overcharged",
+  "got": "overcharged",
+  "reasoning": 54
+ },
+ {
+  "note": "They billed me for gift wrap I did not choose.",
+  "gold": "overcharged",
+  "got": "overcharged",
+  "reasoning": 42
+ },
+ {
+  "note": "Promo code ignored at payment.",
+  "gold": "overcharged",
+  "got": "overcharged",
+  "reasoning": 38
+ },
+ {
+  "note": "Duplicate transaction on my statement for the blender.",
+  "gold": "overcharged",
+  "got": "overcharged",
+  "reasoning": 35
+ },
+ {
+  "note": "The refund for the returned kettle never reached my card.",
+  "gold": "overcharged",
+  "got": "overcharged",
+  "reasoning": 72
+ },
+ {
+  "note": "Customs fees were included and then charged again on delivery.",
+  "gold": "overcharged",
+  "got": "overcharged",
+  "reasoning": 37
+ },
+ {
+  "note": "My go-to shop from now on.",
+  "gold": "happy",
+  "got": "happy",
+  "reasoning": 30
+ },
+ {
+  "note": "The chair exceeded every expectation.",
+  "gold": "happy",
+  "got": "happy",
+  "reasoning": 34
+ },
+ {
+  "note": "Top notch, arrived in perfect shape.",
+  "gold": "happy",
+  "got": "happy",
+  "reasoning": 30
+ },
+ {
+  "note": "Smooth from checkout to doorstep.",
+  "gold": "happy",
+  "got": "happy",
+  "reasoning": 41
+ },
+ {
+  "note": "Delighted with the purchase.",
+  "gold": "happy",
+  "got": "happy",
+  "reasoning": 37
+ },
+ {
+  "note": "So glad I chose this one.",
+  "gold": "happy",
+  "got": "happy",
+  "reasoning": 42
+ },
+ {
+  "note": "Worth every penny.",
+  "gold": "happy",
+  "got": "happy",
+  "reasoning": 35
+ },
+ {
+  "note": "Impressive, the whole family uses the lamp daily.",
+  "gold": "happy",
+  "got": "happy",
+  "reasoning": 41
+ },
+ {
+  "note": "Brilliant, does exactly what I wanted.",
+  "gold": "happy",
+  "got": "happy",
+  "reasoning": 39
+ },
+ {
+  "note": "Highly satisfied with this jacket.",
+  "gold": "happy",
+  "got": "happy",
+  "reasoning": 35
+ },
+ {
+  "note": "Superb craftsmanship and quick service.",
+  "gold": "happy",
+  "got": "happy",
+  "reasoning": 37
+ },
+ {
+  "note": "Absolutely love it.",
+  "gold": "happy",
+  "got": "happy",
+  "reasoning": 35
+ }
+]

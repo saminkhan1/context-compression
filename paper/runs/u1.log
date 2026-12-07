@@ -1,0 +1,11 @@
+small-777 agent: 717 runs (effort=minimal, max_tokens=24000)
+small-777 agent: 469 runs (effort=minimal, max_tokens=24000)
+small-777 read-toon: 717 runs (effort=minimal, max_tokens=24000)
+small-777 read-toon: 200 runs (effort=minimal, max_tokens=24000)
+large-777 agent: 717 runs (effort=minimal, max_tokens=24000)
+large-777 read-toon: 48 runs (effort=minimal, max_tokens=32000)
+graded runs/u1/large-777/agent.jsonl
+graded runs/u1/large-777/read-toon.jsonl
+graded runs/u1/small-777/agent.jsonl
+graded runs/u1/small-777/read-toon.jsonl
+U1-DONE

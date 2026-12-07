@@ -1,0 +1,5 @@
+gen-dev-p3 read-csv: 120 runs (effort=minimal, max_tokens=24000)
+gen-dev-p3 agent: 120 runs (effort=minimal, max_tokens=24000)
+graded runs/p3/agent.jsonl
+graded runs/p3/read-csv.jsonl
+gen-dev-p1 read-csv: 33 runs (effort=minimal, max_tokens=32000)

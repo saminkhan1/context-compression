@@ -1,0 +1,5 @@
+== P5 start 09:20
+gen-dev-p5 agent: 0 runs (effort=minimal, max_tokens=24000)
+gen-dev-p5 agent-llm: 0 runs (effort=minimal, max_tokens=24000)
+gen-dev-p5 slice-read: 0 runs (effort=minimal, max_tokens=24000)
+gen-dev-p5 read-csv: 18 runs (effort=minimal, max_tokens=48000)

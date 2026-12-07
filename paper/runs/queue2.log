@@ -1,0 +1,8 @@
+== P1trim start 08:56
+gen-dev-p1 read-csv: 1 runs (effort=minimal, max_tokens=32000)
+graded runs/p1/read-csv.jsonl
+== P1trim done 09:00
+== P5 start 09:00
+gen-dev-p5 agent: 18 runs (effort=minimal, max_tokens=24000)
+gen-dev-p5 agent-llm: 18 runs (effort=minimal, max_tokens=24000)
+gen-dev-p5 slice-read: 18 runs (effort=minimal, max_tokens=24000)

@@ -1,0 +1,69 @@
+== P5 start 09:57
+gen-dev-p5 agent: 0 runs (effort=minimal, max_tokens=24000)
+gen-dev-p5 agent-llm: 0 runs (effort=minimal, max_tokens=24000)
+gen-dev-p5 slice-read: 0 runs (effort=minimal, max_tokens=24000)
+gen-dev-p5 read-csv: 0 runs (effort=minimal, max_tokens=48000)
+graded runs/p5/agent-llm.jsonl
+graded runs/p5/agent.jsonl
+graded runs/p5/read-csv.jsonl
+graded runs/p5/slice-read.jsonl
+== P5 done 09:57
+== OOLONG start 09:57
+gen-oolong-dev read-csv: 30 runs (effort=minimal, max_tokens=32000)
+gen-oolong-dev agent: 30 runs (effort=minimal, max_tokens=32000)
+gen-oolong-dev agent-llm: 30 runs (effort=minimal, max_tokens=32000)
+gen-oolong-dev slice-read: 30 runs (effort=minimal, max_tokens=32000)
+graded runs/oolong/agent-llm.jsonl
+graded runs/oolong/agent.jsonl
+graded runs/oolong/read-csv.jsonl
+graded runs/oolong/slice-read.jsonl
+== OOLONG done 11:35
+== ZERO start 11:35
+42 questions, 168 zero-think answers to run
+ZERO-DONE
+48 questions, 144 zero-think answers to run
+ZERO-DONE
+48 questions, 144 zero-think answers to run
+ZERO-DONE
+== ZERO done 11:49
+== TRUNC start 11:49
+60 traces, 180 forced answers to run
+TRUNCATE-DONE
+== TRUNC done 11:51
+== MAJ start 11:51
+gen-dev-maj read-csv: 48 runs (effort=minimal, max_tokens=32000)
+graded runs/maj/read-csv.jsonl
+== MAJ done 12:15
+== CHOICE start 12:15
+gen-dev-tiny read-csv: 24 runs (effort=minimal, max_tokens=24000)
+gen-dev-tiny agent: 24 runs (effort=minimal, max_tokens=24000)
+gen-dev-tiny choice: 24 runs (effort=minimal, max_tokens=24000)
+gen-dev-tiny choice-price: 24 runs (effort=minimal, max_tokens=24000)
+gen-dev-p3 choice: 6 runs (effort=minimal, max_tokens=24000)
+gen-dev-p3 choice-price: 6 runs (effort=minimal, max_tokens=24000)
+graded runs/choice/lookup50/choice-price.jsonl
+graded runs/choice/lookup50/choice.jsonl
+graded runs/choice/tiny/agent.jsonl
+graded runs/choice/tiny/choice-price.jsonl
+graded runs/choice/tiny/choice.jsonl
+graded runs/choice/tiny/read-csv.jsonl
+== CHOICE done 12:19
+== FORMAT start 12:19
+gen-dev-p3 read-json-compact: 24 runs (effort=minimal, max_tokens=32000)
+graded runs/format/read-json-compact.jsonl
+== FORMAT done 12:30
+== P6 start 12:30
+gen-dev-needle read-csv: 36 runs (effort=minimal, max_tokens=32000)
+graded runs/p6/read-csv.jsonl
+== P6 done 12:35
+== EXIST start 12:35
+gen-dev-needle-k1 read-csv: 24 runs (effort=minimal, max_tokens=32000)
+graded runs/p6b/k1/read-csv.jsonl
+gen-dev-needle-k0 read-csv: 24 runs (effort=minimal, max_tokens=32000)
+graded runs/p6b/k0/read-csv.jsonl
+== EXIST done 12:42
+== SURGERY start 12:42
+24 continuations to run
+SURGERY-DONE
+== SURGERY done 12:45
+QUEUE6-DONE 12:45

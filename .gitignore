@@ -19,3 +19,7 @@ htmlcov/
 .env.*
 !.env.example
 bench/out/
+
+# paper study: large downloads and envs (regenerable; pinned by hash in paper/inputs.lock)
+paper/data/
+paper/.venv/

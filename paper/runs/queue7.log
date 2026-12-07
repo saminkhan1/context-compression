@@ -1,0 +1,22 @@
+== SURGERY2 start 13:19:01
+24 continuations to run
+SURGERY-DONE
+== SURGERY2 done 13:21:39
+== IV start 13:21:39
+gen-k5 read-csv: 24 runs (effort=minimal, max_tokens=32000)
+graded runs/p6iv/k5/read-csv.jsonl
+gen-k1 read-csv: 12 runs (effort=minimal, max_tokens=32000)
+graded runs/p6iv/k1/read-csv.jsonl
+gen-k0 read-csv: 12 runs (effort=minimal, max_tokens=32000)
+graded runs/p6iv/k0/read-csv.jsonl
+== IV done 13:33:24
+== ZEROIV start 13:33:24
+24 questions, 72 zero-think answers to run
+ZERO-DONE
+== ZEROIV done 13:33:38
+== AGENTFINAL start 13:33:38
+gen-oolong-dev agent-final: 12 runs (effort=minimal, max_tokens=32000)
+graded runs/oolong/agent-final.jsonl
+== AGENTFINAL done 13:48:35
+QUEUE7-DONE 13:48:35
+h queue7)
