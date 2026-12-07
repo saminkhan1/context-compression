@@ -18,21 +18,12 @@ whenever adapter glue, install docs, or compatibility claims change.
 
 ## Reproduce
 
-Use local checkouts where available. The defaults match the verified workspace
-used for this repo:
+Clone the host projects you want to check, then point the verifier at them:
 
-- Codex: `/Users/saminkhan1/Documents/Codex/2026-05-20/i-have-an-idea-so-when/codex-src`
-- Hermes Agent: `~/.hermes/hermes-agent`
-- OpenClaw: `/tmp/context-compression-upstream-openclaw`
-- Claude Code: first `claude` executable on `PATH`
-
-Run:
-
-```sh
-.venv/bin/python scripts/verify_harness_contracts.py
-```
-
-Override paths explicitly when checking a different checkout:
+- Codex: an `openai/codex` checkout (`--codex-root`, required)
+- OpenClaw: an `openclaw/openclaw` checkout (`--openclaw-root`, required)
+- Hermes Agent: defaults to `~/.hermes/hermes-agent` (`--hermes-root`)
+- Claude Code: defaults to the first `claude` executable on `PATH` (`--claude-bin`)
 
 ```sh
 .venv/bin/python scripts/verify_harness_contracts.py \

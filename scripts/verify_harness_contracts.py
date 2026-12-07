@@ -18,23 +18,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-CODEX_ROOT = Path.home() / "Documents/Codex/2026-05-20/i-have-an-idea-so-when/codex-src"
-
-
 def main() -> int:
     claude = shutil.which("claude")
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--codex-root",
-        type=Path,
-        default=CODEX_ROOT if (CODEX_ROOT / "codex-rs").is_dir() else None,
-    )
+    parser.add_argument("--codex-root", type=Path, help="openai/codex checkout")
     parser.add_argument(
         "--hermes-root", type=Path, default=Path.home() / ".hermes" / "hermes-agent"
     )
-    parser.add_argument(
-        "--openclaw-root", type=Path, default=Path("/tmp/context-compression-upstream-openclaw")
-    )
+    parser.add_argument("--openclaw-root", type=Path, help="openclaw/openclaw checkout")
     parser.add_argument(
         "--claude-bin", type=Path, default=Path(claude).resolve() if claude else None
     )

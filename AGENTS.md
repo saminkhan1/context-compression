@@ -2,9 +2,10 @@
 
 ## Repository Expectations
 
-- This repository is a deterministic, lossless structured-context selector with adapters for Codex, Pi, Hermes Agent, OpenClaw, MCP, and generic agent runtimes.
-- Treat `selector.py` as the reusable selector surface and `hook.py` as the Codex runtime hook surface. `hook.py` handles `UserPromptSubmit` and `PreToolUse` payloads and must remain conservative.
-- Treat `bench/` (accuracy + token benchmark on the TOON suite; write-up in `bench/FINDINGS.md`) and `benchmark.py` (token-only corpus benchmark) as evidence surfaces. Do not change README claims without updating `bench/FINDINGS.md` and its raw results.
+- This repository is a deterministic, lossless structured-context selector with adapters for Codex, Claude Code, Pi, Hermes Agent, OpenClaw, MCP, and generic agent runtimes.
+- Treat `selector.py` as the reusable selector surface and `hook.py` as the Codex runtime hook surface. `hook.py` handles `PreToolUse` payloads (plus an opt-in `UserPromptSubmit` path gated by `CONTEXT_OPTIMIZER_VISIBLE_PROMPT_INJECTION=1`) and must remain conservative.
+- Treat `bench/` (accuracy + token study on the TOON suite and DataBench; write-up in `bench/REPORT.md`, index in `bench/README.md`) and `benchmark.py` (token-only corpus benchmark) as evidence surfaces. Do not change README claims without updating `bench/REPORT.md` and the raw results in `bench/results2/`.
+- Files hashed in the `bench/PREREGISTRATION.md` freeze addendum (`harness.py`, `harness_db.py`, `study_stats.py`, `grade.ts`, `databench/split.json`) must not change without a logged deviation.
 - Do not commit generated local artifacts from `.codex/context-cache/`, `data/benchmark-corpus/`, `logs/`, `.venv/`, or Python cache directories.
 
 ## Runtime Contract

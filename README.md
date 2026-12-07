@@ -79,7 +79,8 @@ python3 -m venv .venv
 .venv/bin/python -m unittest discover -s tests
 
 .venv/bin/python selector.py --include-candidates --verify-report sample-repetitive.json
-.venv/bin/python selector.py --preview-above-tokens 4000 data/big.json   # adds preview_path
+.venv/bin/python selector.py --preview-above-tokens 4000 \
+  tests/fixtures/hf-julien-c-titanic-survival.json                     # adds preview_path
 ```
 
 The output is a `context-selector/v1` report
@@ -157,11 +158,26 @@ hosts. Details are in [`docs/harness-contract-verification.md`](docs/harness-con
 
 ## Benchmarks
 
-- [`bench/`](bench/) holds the accuracy and token benchmark on TOON's suite, behind every
-  number above. Reproduce steps are in [`bench/FINDINGS.md`](bench/FINDINGS.md#6-reproduce).
+- [`bench/`](bench/) holds the accuracy and token study (TOON benchmark and DataBench)
+  behind every number above: write-up, pre-registration, harnesses and raw results.
+  Start at [`bench/README.md`](bench/README.md).
 - [`benchmark.py`](benchmark.py) is the token-only benchmark over downloaded public
   datasets, with external codec baselines (`--baseline-dir`, `--baseline-command`). See
   [`data/README.md`](data/README.md).
+
+## Repository Layout
+
+| Path | Contents |
+| --- | --- |
+| `selector.py`, `hook.py`, `ctab.py`, `preview.py` | Selector CLI, Codex hook, `ctab` codec, schema preview |
+| `run-hook.sh`, `model-catalog.snapshot.json` | Codex hook entry point and offline model metadata |
+| `adapters/` | Claude Code, Pi, Hermes Agent, MCP, OpenClaw and generic adapters |
+| `docs/` | Report schema and harness-contract verification |
+| `scripts/` | Harness-contract verifier, TOON baseline helper for `benchmark.py` |
+| `tests/` | Unit and smoke tests (`python -m unittest discover -s tests`) |
+| `bench/` | Accuracy and token study, raw results |
+| `benchmark.py`, `verify_selector_report.py` | Token-only corpus benchmark, report verifier |
+| `sample-*.json` | Small inputs for demos and tests |
 
 ## License
 
