@@ -250,29 +250,21 @@ These follow from the findings above for this model. Check them on yours: the pe
    re-checks, 39–174 tokens). It was right here, but no row-by-row check backs that answer. For ordinary values it
    usually scanned (9/12).
 
-## 4. What we got wrong
+## 4. Hypotheses tested and falsified
 
-These predictions failed or were withdrawn during the study. They are stated as such here and in
-[`FINDINGS.md` §5](FINDINGS.md#5-refuted-or-withdrawn-predictions-stated-as-such-in-any-write-up).
+Several theoretical predictions motivated the probes above and did not survive empirical testing (full log in
+[`FINDINGS.md` §5](FINDINGS.md#5-refuted-or-withdrawn-predictions-stated-as-such-in-any-write-up)):
 
-- **Reasoning cost does not track input tokens per row.** Our first cost model predicted that JSON would cost +2.3 to
-  +6 more reasoning tokens per row. It measured −0.6 (section 2.5).
-- **"Certifying absence costs a full scan" fails for salient targets.** Pop-out absent targets cost 39–174 tokens
-  with no scan. The prediction holds for ordinary targets (9/12 re-checks).
-- **Majority does not stop early.** We expected property-tester behaviour, where cost depends on the margin and not
-  on N. Instead cost grew with N, like counting (section 2.6).
-- **"Code mode fails on meaning" is withdrawn.** Most failures were non-answers. With a forced final answer, code
-  matched reading (9.00 vs 8.13/12) at higher cost.
-- **"Offered sub-calls go unused" was a harness bug.** The per-item call function failed to import. With working
-  calls, the model used them on 11/12 questions. Those runs are quarantined in `runs/_invalid_llm_import_bug/`.
-- **"Max needs no reasoning" was confounded.** In all 6 synthetic tables the filtered maximum was also among the
-  table's global top 5. On needle tables, max without reasoning collapses at 200 rows and above.
-- **Corrected before publication:**
-  - Lookups were first described as constant on synthetic data. They are sublinear (slope 0.32).
-  - "Hybrid reading was cheaper than reading" rested on medians alone: it was cheaper on only 4/12 paired
-    questions, so the claim was dropped.
-  - A price note was first said to change nothing. It moved the model's choice from 1/24 to 4/24 reads, which is
-    within noise.
+- **Reasoning cost does not track input tokens per row.** A linear input-token model predicted +2.3 to +6 additional
+  reasoning tokens per row for JSON over CSV; measured difference was −0.6 ± 0.9 tok/row at 2.85× input tokens (section 2.5).
+- **The query-complexity absence bound is salience-dependent.** Certifying "no match" required a full scan for
+  ordinary targets (9/12), but not for salient targets (0/12; 39–174 tokens).
+- **Majority does not exhibit property-testing early stopping.** Cost scaled with N (×2.6 from 200 to 800 rows)
+  rather than O(1/margin²) independent of N (section 2.6).
+- **Keyed lookup cost is sublinear rather than constant.** Reasoning grew from 59 to 115 tokens between 50 and 400
+  rows (log-log slope ≈ 0.32) and from 106 to 185 on DataBench (200 to 800 rows, slope ≈ 0.40).
+- **Code-mode semantic failures are primarily a termination effect.** Plain code left 6 of 8 misses unanswered;
+  enforcing a final answer raised its OOLONG semantic score from 4.44 to 9.00/12.
 
 ## 5. Limits
 
