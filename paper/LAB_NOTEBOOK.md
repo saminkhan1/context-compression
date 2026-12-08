@@ -1017,3 +1017,17 @@ On the 2 dev questions that previously hit the "```python code block" parse fail
 - Replaced hard-coded absolute paths in pilots/ and research/verify_queue6_scripts/common.py with paths relative to each file. Redacted the home-directory username in traceback strings inside runs/*.jsonl. This touched only the text of error messages, not results.
 - Re-ran analysis_v3.py: self-check all OK. Re-ran scripts/check_prompts.py: ALL CHECKS PASS.
 - 2026-12-07 18:46 EST follow-up: two more path forms were redacted the same way, the scratchpad paths and the dashed project-dir form. They were in pilots/out-db error text, research/VERIFIED_CLAIMS.md and two verify scripts. No gz trace contained the username (checked with zgrep). The quarantine README now lists where the old paths are still named.
+
+## 2026-12-07 19:04 EST — DECISION: end the study on dev evidence (no confirmatory run)
+- The user asked "if u think it's good proceed". A readiness review found that the v3 draft did not yet match the code, so readiness work came first:
+  - extgen.py gained --per-cell and --pattern; with the defaults the dev rebuild is byte-identical;
+  - truncate.py now uses repeat-0 traces only;
+  - new tooling: runs/confirm.sh (with a DRY mode), scripts/{merge_sets,ids,smoke_check,fetch_oolong_test}.py and an updated freeze.sh;
+  - new analysis: analysis_h3a.py, simulated on the confirmatory design (line-generated data 0/10 supported, mixture-generated 10/10, all folds valid), and analysis_tests.py, validated with --dev (H3c 8/8 within x2 and 5/8 within x1.5; H5 median regret 1094; H4 dev inconclusive);
+  - smoke gate validated: it fails the import-bug agent-llm run and passes every valid run;
+  - compute re-estimated at 70-90 h (Study A drops N=3200, which alone would have taken about 80 h).
+- Mid-session, a message relayed through another T3 thread changed the plan for the user: do not freeze, do not download the OOLONG test split, make no confirmatory runs, and treat the dev findings as final.
+  - The DRY run was stopped after BUILD and part of SMOKE. Its partial outputs were deleted; they can be regenerated.
+  - No prereg.lock, no tag, no test data.
+- FINDINGS.md is reframed as the final, exploratory findings: one model, small cells, post-hoc thresholds (sweep 2.5, price x2, H1 0.5), sequentially designed pilots.
+- PREREGISTRATION_v3.md is marked "proposed future confirmatory test, not run". Its tooling is kept as is.

@@ -1,9 +1,22 @@
-# Findings, formalized (working draft; NOT the paper; dev evidence only)
+# Findings (final; exploratory)
 
-2026-12-07. This file states what the dev pilots support as precise, falsifiable propositions, each with its
-evidence, scope and the confirmatory test that would settle it. Numbers come from `LAB_NOTEBOOK.md` (raw data in
-`runs/`), checked by an independent re-analysis (§8). Nothing here is confirmatory. The confirmatory versions are
-§7, and they become binding only after a revised pre-registration is timestamped.
+2026-12-07. **These are the study's final findings, and they are exploratory.** On 2026-12-07 the decision was to
+end the study on the dev evidence: no confirmatory run was made (§7). This file states what the dev pilots support
+as precise, falsifiable propositions, each with its evidence, its scope and the test that would settle it. Numbers
+come from `LAB_NOTEBOOK.md` (raw data in `runs/`) and were checked by an independent re-analysis (§8).
+
+**Limits to read every proposition against:**
+- **One model:** a single local model (Inkling-2-Mini, minimal effort, served by Splash). Nothing here has been
+  shown to transfer to other models or effort levels.
+- **Small cells:** typically 3–12 tables per cell and 1–3 repeats. The p-values are table-level sign-flip tests on
+  few clusters, with no multiplicity correction across the many comparisons explored.
+- **Thresholds chosen post hoc on the same data:**
+  - the sweep indicator R/N > 2.5, read off the dev distribution;
+  - the ×2 price-transfer criterion, set after REALDEV, where ×1.5 failed at 5/8;
+  - the lookup-flatness bound of 0.5, revised after seeing real-table slopes of about 0.4.
+- **The pilots informed one another:** later ones were designed after seeing earlier results (garden of forking
+  paths).
+- **Status:** treat every proposition as a hypothesis with supporting dev evidence, not an established result.
 
 Evidence tiers follow `OPTION_SPACE.md`:
 - **[M]** measured here (dev, single model: Inkling-2-Mini, minimal effort, Splash);
@@ -369,11 +382,19 @@ validation split).**
   F7 mechanism, and it needs a harness parameter, not a prompt change.
 - **Second model:** out of scope. Only the functional forms are claimed to transfer.
 
-## 7. Confirmatory hypotheses
+## 7. Confirmatory test (proposed, not run)
 
-They live in **`PREREGISTRATION_v3.md`** (DRAFT): studies A–F and H1–H8, with repeats, the table as the unit,
-positive controls and kill criteria. Earlier drafts of this section, with H1 < 0.2 and H6 "read − code", are
-superseded and were removed to avoid contradiction.
+A confirmatory test is specified in **`PREREGISTRATION_v3.md`**, but it was **neither frozen nor run**. It covers
+studies A–F and H1–H8, with repeats, the table as the unit, positive controls and kill criteria.
+
+The tooling for it exists and was checked offline:
+- `runs/confirm.sh`;
+- `analysis_h3a.py`, checked by simulation: 0/10 false positives, 10/10 power;
+- `analysis_tests.py`, validated on dev analogues;
+- `scripts/smoke_check.py`, `ids.py`, `merge_sets.py` and `fetch_oolong_test.py`.
+
+It is kept for a possible future study. No test-split data was generated or downloaded. Earlier drafts of this
+section, with H1 < 0.2 and H6 "read − code", are superseded and were removed to avoid contradiction.
 
 ## 8. Verification log
 

@@ -2,12 +2,16 @@
 
 This is the follow-up study to `bench/`, the frozen Haiku study. New runs use only the local Inkling-2-Mini.
 
+**Status (2026-12-07): finished, exploratory.** The findings in `FINDINGS.md` are final and rest on dev evidence
+only: one local model, small cells, and some thresholds chosen post hoc. No confirmatory run was made.
+`PREREGISTRATION_v3.md` and its tooling are kept as a proposed future test.
+
 ## Read first
 
 | File | What it is |
 | --- | --- |
-| `FINDINGS.md` | Dev findings formalized: notation, mixture cost law, propositions F1–F10 with scope and falsifiers, refuted predictions, decision rule, proposed confirmatory hypotheses |
-| `PREREGISTRATION_v3.md` | **DRAFT** replacing v2 (studies A–F, H1–H8). Binding only once the user timestamps it; `scripts/freeze.sh` writes `prereg.lock` at that moment |
+| `FINDINGS.md` | **Final, exploratory findings:** notation, mixture cost law, propositions F1–F10 with scope and falsifiers, refuted predictions, decision rule, limits |
+| `PREREGISTRATION_v3.md` | **Proposed future confirmatory test, not run** (studies A–F, H1–H8). Never frozen; no test data generated or downloaded |
 | `OPTION_SPACE.md` | Current non-locked synthesis: value proposition, evidence-tiered claims, conflicts, theory toolbox, programs A–F, probes, must-not-claim list |
 | `research/` | Raw research reports (waves 2 and 3) plus `VERIFIED_CLAIMS.md`, which is binding for paper text |
 | `RESEARCH_SCAN.md` | Field scan: who measures what; candidate claims (status note points to `FINDINGS.md`) |
@@ -21,6 +25,7 @@ This is the follow-up study to `bench/`, the frozen Haiku study. New runs use on
 | File | Role |
 | --- | --- |
 | `harness2.py` | OpenAI-compatible harness (Splash). Uses the frozen prompts byte for byte. Logs reasoning traces. Arms: `read-<fmt>`, `agent`, `agent-nopreview`, `agent-forced`, `agent-tool`, `agent-llm`, `agent-final`, `agent-llm-final` (forced final answer), `slice-read` |
+| `runs/confirm.sh`, `analysis_h3a.py`, `analysis_tests.py`, `scripts/{smoke_check,ids,merge_sets,fetch_oolong_test,freeze}` | Tooling for the proposed (unrun) confirmatory test: pipeline with a dev dry-run mode, H3a latent-mixture test (simulation-checked), the other tests (validated with `--dev`), positive-control gate |
 | `analysis_v3.py` | Pre-registered v3 analysis helpers: OOLONG official scoring, non-answer detection, sweep indicator (N ≥ 200); `_selfcheck` reproduces the dev numbers |
 | `extgen.py` | Converts established benchmarks (OOLONG-synth) into the gen layout |
 | `probes/` | Mechanism probes: trace surgery, truncation (incl. f=0/f=1 controls), zero-reasoning, raw checks |

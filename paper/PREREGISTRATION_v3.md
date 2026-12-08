@@ -1,12 +1,38 @@
-# Pre-registration v3 (DRAFT): "Thinking Through Data"
+# Pre-registration v3 (proposed future confirmatory test, NOT RUN): "Thinking Through Data"
 
-**Status: DRAFT, not frozen.** This replaces `archive/PREREGISTRATION_v2.md`, which is kept for the record. Why it changed
+> **Status, 2026-12-07: proposed future confirmatory test, not run.** The study ended on its dev evidence
+> (`FINDINGS.md`, exploratory). This document was never frozen (no `prereg.lock`, no tag), no test-split data was
+> generated or downloaded, and no confirmatory run was made. It and its tooling (`runs/confirm.sh`,
+> `analysis_h3a.py`, `analysis_tests.py`, `scripts/{smoke_check,ids,merge_sets,fetch_oolong_test,freeze}`) are kept
+> as the starting point for a future study. A future study would re-check the tooling, finish the dry run (only the
+> build stage and part of the smoke completed), then freeze before any test data.
+
+**Original status: DRAFT, not frozen.** This replaces `archive/PREREGISTRATION_v2.md`, which is kept for the record. Why it changed
 is set out in `FINDINGS.md` (dev results) and `LAB_NOTEBOOK.md`. v2's single-line cost law, its tokens-per-row
 hypothesis (H1b) and its "code fails on meaning" framing were all falsified or withdrawn on dev data.
 
-The draft becomes binding only when the user timestamps it, on OSF or as a signed git tag, **before the first
-confirmatory run**. No test-split table or OOLONG test window described here has been generated, downloaded or
-shown to the model before that timestamp. Placeholders `[REALDEV]` and `[LLMFIX]` were filled from the last two dev runs on 2026-12-07.
+The draft becomes binding when it is frozen, **before the first confirmatory run**:
+1. `scripts/freeze.sh` writes `prereg.lock` (the sha256 of every file in §9, plus the git HEAD);
+2. the lock is committed;
+3. the commit gets an annotated git tag `prereg-v3`.
+
+The tag is independently timestamped once it is pushed to the public remote. Until then it is a local timestamp
+only, and the write-up states which of the two applies.
+
+No test-split table or OOLONG test window described here has been generated, downloaded or shown to the model
+before the freeze. The one exception is the test split's file listing (names and sizes), read to size the
+download. Placeholders `[REALDEV]` and `[LLMFIX]` were filled from the last two dev runs on 2026-12-07.
+
+**Readiness changes of 2026-12-07** (before the freeze; see LAB_NOTEBOOK):
+- **Every study is now runnable.** It is driven by `runs/confirm.sh`, and every stage was dry-run on dev items.
+- **`extgen.py`** gained `--per-cell` and `--pattern`. The draft asked for 8 windows per cell, but the code took 1.
+  With the defaults, dev builds are byte-identical.
+- **H3a is implemented** (`analysis_h3a.py`) and was checked by simulation.
+- **Compute was re-estimated** from dev wall times. Study A drops N=3,200, which dev never read with reasoning (only zero-reasoning probes) and which alone
+  would have cost about 80 machine-hours. Studies A and C go from 3 repeats to 2.
+- **The output-cap side arms are dropped.** The frozen agent prompt states the 3,000-character cap, so changing
+  the cap without changing the prompt would mislead the model.
+- **`probes/truncate.py`** now uses only repeat-0 traces, as §3 requires.
 
 ## 1. Questions
 
@@ -37,16 +63,25 @@ shown to the model before that timestamp. Placeholders `[REALDEV]` and `[LLMFIX]
     parser.
   - Outcome definitions live in `analysis_v3.py` (official metric, non-answer detector, sweep indicator). Its
     self-check reproduces the dev numbers.
-- **Session rule:** paired arms (Study A pop-out vs in-vocab; Study C csv vs json) run in the same session and
-  queue, interleaved by table. On dev they ran in different sessions.
+- **Session rule:** paired arms run in the same session and queue. On dev they ran in different sessions.
+  - Study A, pop-out vs in-vocab: interleaved by base table. `scripts/merge_sets.py` merges the two builds so that
+    pop-out table t and in-vocab table t are adjacent, and one harness call with 2 workers runs them side by side.
+  - Study C, csv vs json-compact: run in per-N blocks, the csv block immediately followed by the json-compact block.
 - **Probes:** raw completions (`probes/raw.py`, template verified token for token); `zerothink.py`, `truncate.py`
   and `surgery.py`.
 - **Workers:** a fixed 2 concurrent requests, except the sub-call arms (`agent-llm`, `agent-llm-final`), which run
   at 1. Their fan-out of 4 threads over up to 539 items risks the 1,500 s execution timeout at higher concurrency;
   the dev LLMFIX ran at 1 with 0 timeouts. Latency is measured separately at concurrency 1.
 - **Logging:** every call's tokens, `finish_reason`, latency and full reasoning text.
-- **Positive controls (new).** Dev smoke passed for `agent-final` (tolerant parser) and `agent-llm-final` on 2026-12-07 (`runs/smoke-v3`). Before any confirmatory run, every arm with a tool gets a scripted smoke call proving
-  the tool executes (the `llm()` bug lesson). A failure blocks the run.
+- **Positive controls (new).** Dev smoke passed for `agent-final` (tolerant parser) and `agent-llm-final` on
+  2026-12-07 (`runs/smoke-v3`). This rule comes from the `llm()` bug.
+  - Before any confirmatory run, the `smoke` stage of `runs/confirm.sh` runs every arm on 2 **dev** items, so no
+    test item is spent. `scripts/smoke_check.py` then gates it.
+  - An arm fails on any harness-side failure: an infrastructure error, ModuleNotFoundError, or an execution timeout.
+  - Otherwise it passes if at least one record shows its tool executing: a code execution, a sub-call, a slice, or
+    a tool choice.
+  - A failure blocks every stage.
+  - Validation: the gate fails the archived import-bug `agent-llm` run and passes every valid dev run.
 
 ## 3. Studies
 
@@ -54,13 +89,34 @@ Here r is repeats per (question, arm), and the table is the cluster.
 
 | Study | Data | Design | r |
 | --- | --- | --- | --- |
-| **A: salience × presence (H1, H3, H8)** | `gen.py needle` test split | Paired pop-out vs in-vocab on the same base tables. k ∈ {0, 1, 5}; N ∈ {50, 200, 800, 3,200}; 12 tables per (k, N); ops: exists and count (k ≤ 1); count, sum, max and ids (k=5); arm `read-csv` | 3 |
-| **B: one pass vs enumeration (H2, H7)** | `gen.py` test split: Study C tables at N ∈ {50, 400}, plus Study A needle k=5 at N=50 | Zero-reasoning answers (S=5 samples). Truncation f ∈ {0, .25, .5, .75, 1} on the repeat-0 traces of Study C at N=400 | 5 / 1 |
-| **C: scan price and format (H3, H4)** | `gen.py` test split, P3 layout | N ∈ {50, 200, 400, 800, 1,600}; narrow and wide; 6 tables per cell; 9 scan ops plus lookup; `read-csv` (all), `read-json-compact` (narrow N ≤ 800, paired) | 3 |
-| **D: policy (H5)** | `gen.py needle` tiny tables (N ∈ {16, 24}) plus P3 at N=50 | Arms `read-csv`, `agent`, `choice` on the same questions; 12 tables per N | 3 |
-| **E: established semantic benchmark (H6)** | **OOLONG-synth test split** (downloaded only after the timestamp). Datasets spam and trec_coarse; context lengths 8K, 16K, 32K. **The first 8 windows by `context_window_id` per (dataset, length) cell** (all, if fewer): 48 windows, sized for
-H6b, all native questions, regime tags fixed by `extgen.py` | Arms `read-csv`, `slice-read`, `agent` (no forced final; needed for H6a), `agent-final`, `agent-llm-final`. Official OOLONG metric. Exploratory side arms: `agent-final` at output caps of 3k, 10k and 30k characters; `agent-llm` without the forced final | 1 (r=2 on a 25% subsample of windows, to estimate noise) |
+| **A: salience × presence (H1, H3, H8)** | `gen.py needle --split test --base-k 5` (one base table per (N, t), shared across k and salience) | Paired pop-out vs in-vocab on the same base tables. k ∈ {0, 1, 5}; N ∈ {50, 200, 800, 1,600}; 8 tables per (k, N); ops: exists and count (k ≤ 1); count, sum, max and ids (k=5); arm `read-csv` | 2 |
+| **B: one pass vs enumeration (H2, H7)** | Study C tables at N ∈ {50, 400}; Study A k=5 tables at N=50 | Zero-reasoning answers (S=5 samples; all ops). H2 is tested on the **pop-out** k=5 tables; in-vocab is descriptive. Truncation f ∈ {0, .25, .5, .75, 1} on the **repeat-0** traces of Study C at N=400, ops lookup, count and sum | 5 / 1 |
+| **C: scan price and format (H3, H4)** | `gen.py build --split test`, P3 layout | N ∈ {50, 200, 400, 800, 1,600}; narrow at every N, wide at N ≤ 800; 6 tables per cell; 9 scan ops plus lookup; `read-csv` (all), `read-json-compact` (narrow N ≤ 800, paired) | 2 |
+| **D: policy (H5)** | `gen.py needle --k 3` tiny tables (N ∈ {16, 24}; 12 tables per N), plus the Study C N=50 tables | Arms `read-csv`, `agent`, `choice` on the same questions | 3 |
+| **E: established semantic benchmark (H6)** | **OOLONG-synth test split**, downloaded only after the freeze by `scripts/fetch_oolong_test.py`. It keeps only the shards holding Study E rows and pins every scanned shard's sha256 | See the E design below | 1 (r=2 on the 25% subsample) |
 | **F: real tables (H3 out of sample)** | DataBench via `realgen.py`, 10 test tables (sha256-ordered selection rule in `realgen.py`), N ∈ {200, 800, 1,600} | ops lookup, count, sum, max; `read-csv` | 2 |
+
+**E design.**
+- **Cells:** datasets spam and trec_coarse at context lengths 8K, 16K and 32K. In each (dataset, length) cell,
+  **the first 8 windows by `context_window_id`** (`extgen.py --per-cell 8`), or all of them if fewer: up to 48 windows.
+- **Questions:** `extgen.py`'s frozen rule. Per window, up to 3 semantic and 3 hybrid questions, by task-type
+  priority then id. Unsupported answer types (dates) are skipped, and structured questions are excluded
+  (`--structured 0`).
+- **Arms by regime:**
+  - `read-csv`: semantic and hybrid;
+  - `slice-read`: hybrid (H6c);
+  - `agent` (no forced final; needed for H6a): semantic;
+  - `agent-final`: semantic;
+  - `agent-llm-final`: semantic, run first on the first 4 windows per cell, then the rest.
+- **Metric:** the official OOLONG metric.
+- **Noise subsample:** the first 2 of the 8 windows per cell (25%) get a second repeat in every arm.
+- **Contingency:** if the test split has fewer than 48 windows in total, every available window is used.
+  - If fewer than 100 semantic questions result, H6b and H6d are reported as underpowered: the CI and test are
+    still given, and a pass of H6b is not claimed as non-inferiority.
+  - This rule is fixed before the download. On dev, the 4 local validation shards held 2 windows per cell, which
+    says nothing about the test split.
+- **Side arms:** none. The output-cap arms are dropped (see the readiness changes above), and `agent-llm` without
+  the forced final was characterised on dev.
 
 **Prior exposure, excluded from confirmatory claims:** everything in v2 §8, plus every dev run in `runs/`
 (queue2–queue9). That includes OOLONG validation shards 0–3 and the DataBench dev tables in `data/real/dev`.
@@ -92,11 +148,11 @@ Directional tests are one-sided exact or Monte Carlo sign-flip tests over tables
 outcomes). Equivalence uses 90% cluster-bootstrap CIs (TOST at α = 0.05).
 
 - **H1, near-flat retrieval.** For lookup (Study C, N = 50–1,600) and for exists on pop-out targets (Study A,
-  N = 50–3,200), the 90% CI upper bound of the slope of log R on log N is < 0.5, i.e. clearly sublinear against the sweep elasticity of about 1 (H3b).
+  N = 50–1,600), the 90% CI upper bound of the slope of log R on log N is < 0.5, i.e. clearly sublinear against the sweep elasticity of about 1 (H3b).
   - Changed from v2's < 0.2: on dev real-table lookups the slope was about 0.40 (106 → 185 tokens from N = 200 to
     800). Synthetic and TOON lookups were flatter.
   - The slope point estimate is reported, and < 0.2 is a secondary descriptive check.
-- **H2, retrieval/aggregation dissociation.** At zero reasoning on needle k=5 with N=50, P(ids correct) −
+- **H2, retrieval/aggregation dissociation.** At zero reasoning on pop-out needle k=5 with N=50, P(ids correct) −
   P(count correct) > 0. Sign-flip over tables, with a minimum effect of 0.3 at the point estimate.
 - **H3, mixture cost law.**
   - **(a)** Across Study A and C questions at N ≥ 200, a **latent** two-component mixture:
@@ -105,10 +161,19 @@ outcomes). Equivalence uses 90% cluster-bootstrap CIs (TOST at α = 0.05).
     - it is fit by maximum likelihood (EM) **without using the sweep label s**;
     - it must achieve a higher held-out log-likelihood than a single log-normal regression
       log R = α(op, w) + β·log N + γ·log(k+1) + δ·salience with the same covariates;
-    - evaluation is leave-one-N-out over N ∈ {200, 400, 800, 1,600, 3,200}: fit on the other sizes, then score the
+    - evaluation is leave-one-N-out over N ∈ {200, 400, 800, 1,600}: fit on the other sizes, then score the
       held-out size's R without its label;
     - **supported if** the summed held-out log-likelihood favours the mixture **and** the mixture wins in at least
-      3 of the 5 folds.
+      3 of the 4 folds;
+    - the exact model, EM settings, starting points, ridge penalties and censoring treatment are in
+      `analysis_h3a.py` (frozen). A fold in which a held-out op or (op, width) level is unseen in training counts as
+      a loss for the mixture; the design rules this out.
+    - Check before the freeze, by simulation of the confirmatory design (10 replicates each):
+      - on data generated from the single line, the mixture was supported 0/10 times;
+      - on data generated from a mixture with dev-like parameters, it was supported 10/10 times (4/4 folds each);
+      - all folds were valid.
+      On dev data the mixture won its two well-populated valid folds by about 90 nats each. The dev design lacks the
+      full op × N grid, so its N=400 fold was invalid.
     - The label s is used only for H8 and for description. (Fixed after review: an earlier draft conditioned the
       component on s, which is computed from R and so could not fail.)
   - **(b)** In the sweep component, the 90% CI of the elasticity of R on N lies inside [0.7, 1.3].
@@ -148,14 +213,15 @@ outcomes). Equivalence uses 90% cluster-bootstrap CIs (TOST at α = 0.05).
       entity over-assigned).
 - **H7, load-bearing by operator.** The area under P(correct | f) over f ∈ [0, 1] is higher for lookup than for
   count and for sum (paired over tables), at N=400.
-- **H8, salience controls the sweep.** P(s=1) for in-vocab exceeds pop-out on paired base tables:
+- **H8, salience controls the sweep.** P(s=1) for in-vocab exceeds pop-out on paired base tables (Study A,
+  N ∈ {200, 800, 1,600}; the cluster is the base table (N, t), with the outcome averaged over k, ops and repeats
+  for H8a, and over ops and repeats at k=0 for H8b):
   - **(a)** pooled over k and N;
   - **(b)** for absent targets (k=0).
 - **Holm family:** {H2, H5, H6a, H6b, H6c, H7, H8a, H8b} at α = 0.05. H1, H3 and H4 are decided by their CI and
   prediction rules.
 - **Exploratory (not tested):**
   - H9: sweep as error correction (surgery with and without verification passes);
-  - the F7 output-cap sweep;
   - zero-reasoning majority threshold;
   - reading degradation with OOLONG window size.
 
@@ -166,6 +232,21 @@ outcomes). Equivalence uses 90% cluster-bootstrap CIs (TOST at α = 0.05).
 - **Infrastructure errors** are retried up to 4 times. Records still errored are reported, excluded from R, and
   count as 0 for accuracy.
 - **Repeats** are averaged within (question, arm) before cluster resampling. π is estimated from repeats per cell.
+- **Analysis code.**
+  - H3a is frozen in `analysis_h3a.py`.
+  - The other tests (H1, H2, H3b, H3c, H4–H8, the Holm step and the §7 spread criterion) are in
+    `analysis_tests.py`, **frozen with this file**. Where §5 leaves an operational detail open, the choice is fixed
+    there and marked "op:":
+    - 5,000-draw percentile cluster bootstrap with seed 3;
+    - for H3b, 300 refits;
+    - H4's "refuted" means the whole CI lies beyond ±1;
+    - for H5, the reference is the cheaper arm among those with the best accuracy;
+    - H6c's p-value is the larger of its token and accuracy sign-flip p-values;
+    - H7 is an intersection-union test over count and sum.
+  - It was validated on dev analogues on 2026-12-07 (`--dev`). It reproduces the FINDINGS dev numbers where they
+    exist: H3c 8/8 within ×2 and 5/8 within ×1.5; H5 median regret 1,094 tokens vs 1,095 in FINDINGS.
+  - Any analysis beyond these files is exploratory and labelled as such.
+  - Monitoring during the runs is limited to `confirm.log`: run counts, stage times and errors.
 - **Trace strategy (descriptive):** recall-first vs scan-as-discovery, by the positional classifier, validated on
   30 hand-labelled traces before use.
 
@@ -180,8 +261,10 @@ outcomes). Equivalence uses 90% cluster-bootstrap CIs (TOST at α = 0.05).
   and IV k=5; the failing cells are P3 count-hi, count-range and count2, and REALDEV max@200 and sum@200. The criterion is not expected to
   fire, but it could.
 - **Positive-control failure** in any arm: that arm is dropped from confirmatory claims.
-- **Compute hard stop:** 300 machine-hours. If it is reached, Study E's `agent-llm` arm is cut first, then Study C
-  wide tables.
+- **Compute hard stop:** 300 machine-hours. If it is reached, the cuts are made in this order:
+  1. Study E's `agent-llm-final` beyond the first 4 windows per cell;
+  2. Study E's noise subsample;
+  3. Study C at N=1,600.
 
 ## 8. Compute estimate
 
@@ -193,18 +276,29 @@ Dev throughput, in output tokens per second:
 3 workers showed no aggregate gain over 2, and per-stream decode fell by about 40%, so v3 fixes 2. The planned
 2-vs-3 A/B was never run cleanly.
 
-| Study | Estimate |
-| --- | --- |
-| A | 288 tables-by-question cells × 3 repeats, mostly short; about 10–15 h |
-| B | under 2 h |
-| C | about 15–25 h |
-| D | about 2 h |
-| E | about 40–70 h at 48 windows (the `agent-llm-final` sub-calls dominate). If the hard stop binds, `agent-llm-final` runs on the first 4 windows per cell |
-| F | about 5–8 h |
-| **Total** | **about 75–120 machine-hours** (estimated at about 140 tok/s; the 2-worker rate may shorten this) |
+Re-estimated on 2026-12-07 from the dev mean wall time per call, by arm and N (2–3 concurrent workers;
+machine time ≈ Σ wall / 2). Dev read-csv means: about 7 s at N=50, 18 s at 200, 67 s at 400 (narrow) and 87 s at
+400 (wide), and 300 s at 1,600. Sizes dev never ran (wide at 800; agent-llm-final over a full test window) were
+extrapolated.
+
+| Study | Calls | Estimate |
+| --- | --- | --- |
+| A | 8 tables × 8 ops × 2 saliences × 4 N × 2 repeats = 1,024 | about 13–15 h (N=1,600 dominates) |
+| B | about 1,200 short zero-reasoning calls plus 180 truncation calls | about 4–5 h |
+| C | csv 1,080 (narrow 600, wide 480) + json 480 | about 18–22 h |
+| D | about 1,700 short calls | about 2–3 h |
+| E | about 144 semantic and 144 hybrid questions per arm, plus a 25% second repeat | about 30–40 h (`agent-llm-final` at 1 worker: about 12–15 h) |
+| F | 240 | about 4–5 h |
+| **Total** | | **about 70–90 machine-hours** |
+
+The earlier 75–120 h figure assumed N=3,200 in Study A at about 25 h; the dev wall times put it at about 80 h.
 
 ## 9. Frozen files (sha256 recorded at freeze in `prereg.lock` by `scripts/freeze.sh`)
 
 `harness2.py`, `gen.py`, `extgen.py`, `realgen.py`, `probes/raw.py`, `probes/zerothink.py`, `probes/truncate.py`,
-`probes/surgery.py`, `grade2.py`, `stats2.py`, `trace_align.py`, `inputs.lock` (with the OOLONG test-split revision
-and checksums added at download, after the timestamp) and this file.
+`probes/surgery.py`, `grade2.py`, `stats2.py`, `trace_align.py`, `analysis_v3.py`, `analysis_h3a.py`, `analysis_tests.py`,
+`runs/confirm.sh`, `scripts/merge_sets.py`, `scripts/ids.py`, `scripts/smoke_check.py`,
+`scripts/fetch_oolong_test.py`, `inputs.lock` and this file.
+
+`inputs.lock` changes once, by design. After the download, the OOLONG test shards' sha256 values (from
+`fetch_log.json`) are appended, and the new hash is recorded in `prereg.lock` as a second, dated line.

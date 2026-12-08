@@ -25,7 +25,7 @@ def main():
     T = {}
     for l in gzip.open(f"{a.run_dir}/traces/read-csv.jsonl.gz", "rt"):
         r = json.loads(l); q = Q.get(r["id"])
-        if q and q["op"] in a.ops and q["rows"] in a.rows and r["calls"]: T[r["id"]] = r["calls"][-1]["reasoning"]
+        if q and r.get("repeat", 0) == 0 and q["op"] in a.ops and q["rows"] in a.rows and r["calls"]: T[r["id"]] = r["calls"][-1]["reasoning"]  # repeat-0 traces only (v3 §3)
     done = set()
     try: done = {(d["id"], d["frac"]) for d in map(json.loads, open(a.out))}
     except FileNotFoundError: pass
