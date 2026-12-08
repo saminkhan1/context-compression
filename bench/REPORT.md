@@ -4,6 +4,22 @@
 pre-registration are in this repository, and every number here regenerates from a fresh clone (see
 [Reproduce](#7-reproduce)).*
 
+> **Corrections (2026-12-07; see [`paper/REVIEW.md`](../paper/REVIEW.md)).** An independent re-analysis of the
+> committed raw results weakened four claims below; the body of this November report is kept unchanged for the record:
+> 1. **DataBench +5.8 pp preview gain:** 109 of 1,613 no-preview answers (6.8%) ran no code at all (23% accurate vs
+>    87% with a preview), accounting for 70 of 93 net points (75%). Where both agents ran code, the difference is
+>    **+1.5 pp [+0.2, +2.8]**. Most of the gain is guess suppression (compliance), not schema information.
+> 2. **Synthetic +1.1 pp preview accuracy (H2b):** `github` is identical across all seeds and `nested-config` is shared
+>    between regimes. Under dataset-type clustering (8 clusters) the interval is **[−0.1, +2.4]**: no detectable
+>    accuracy difference. The 1.9x token saving (1.74–2.06x) is unaffected.
+> 3. **Names-only preview:** tested only on single-shot `code` over synthetic sets, not with the agent or on DataBench.
+> 4. **Holm correction and large-file accuracy:** the pre-registered Holm correction was not applied (H1 passes
+>    one-sided, fails two-sided, with sidedness unstated). The 17x ratio (CI 5–31x) depends on file size (0.4x to
+>    58x), and the large-file accuracy gap is against thinking-off reading only; an exploratory pilot on Inkling-2-Mini
+>    (which always reasons) got 15/16 right by reading at 30x the tokens.
+>
+> For the follow-up study on how a reasoning model reads tables in context, see [`paper/REPORT.md`](../paper/REPORT.md).
+
 ## TL;DR
 
 - **Our first headline was wrong.** We had claimed "15x fewer tokens, 98–100% accurate". Four measurement traps

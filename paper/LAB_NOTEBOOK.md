@@ -1031,3 +1031,9 @@ On the 2 dev questions that previously hit the "```python code block" parse fail
   - No prereg.lock, no tag, no test data.
 - FINDINGS.md is reframed as the final, exploratory findings: one model, small cells, post-hoc thresholds (sweep 2.5, price x2, H1 0.5), sequentially designed pilots.
 - PREREGISTRATION_v3.md is marked "proposed future confirmatory test, not run". Its tooling is kept as is.
+
+## 2026-12-07 20:01 EST — Public report published (`paper/REPORT.md`) and repo corrections
+- Added `paper/scripts/report_numbers.py` (stdlib-only, offline) to recompute every number in `paper/REPORT.md` and `paper/FINDINGS.md` directly from `paper/runs/`.
+- Applied six audit fixes and softened wording to `paper/FINDINGS.md`: F1 lookup sublinear slope ~0.3–0.4 (range 51–193), dropped §4 "hybrid cheaper 22.1k vs 24.8k" median-only claim, F3a k=5 split 1/7 vs 0/29 at R/N>2.5, F4 width 6.6–7.0 vs 9.0–9.7 with confound note, "several runs" in 2.12–2.79, ≈390 sub-calls; added F3b threshold sweep (1.0–3.5) and threshold-free table-level log-ratio test (16/18 tables, p≈4e-5), plus derived per-row price list and read-vs-code break-even (≈35–45 rows).
+- Wrote `paper/REPORT.md` ("How a model reads a table") as the canonical public report, linked from `paper/README.md` and top-level `README.md`.
+- Applied `paper/REVIEW.md` §5 corrections to top-level `README.md` and added a dated Corrections (2026-12-07) notice to `bench/REPORT.md`.

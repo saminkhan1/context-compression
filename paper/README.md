@@ -10,6 +10,7 @@ only: one local model, small cells, and some thresholds chosen post hoc. No conf
 
 | File | What it is |
 | --- | --- |
+| `REPORT.md` | **Public write-up ("How a model reads a table"):** narrative, five findings, harness rules, refuted predictions, limits, reproduce instructions |
 | `FINDINGS.md` | **Final, exploratory findings:** notation, mixture cost law, propositions F1–F10 with scope and falsifiers, refuted predictions, decision rule, limits |
 | `PREREGISTRATION_v3.md` | **Proposed future confirmatory test, not run** (studies A–F, H1–H8). Never frozen; no test data generated or downloaded |
 | `OPTION_SPACE.md` | Current non-locked synthesis: value proposition, evidence-tiered claims, conflicts, theory toolbox, programs A–F, probes, must-not-claim list |
@@ -25,6 +26,7 @@ only: one local model, small cells, and some thresholds chosen post hoc. No conf
 | File | Role |
 | --- | --- |
 | `harness2.py` | OpenAI-compatible harness (Splash). Uses the frozen prompts byte for byte. Logs reasoning traces. Arms: `read-<fmt>`, `agent`, `agent-nopreview`, `agent-forced`, `agent-tool`, `agent-llm`, `agent-final`, `agent-llm-final` (forced final answer), `slice-read` |
+| `scripts/report_numbers.py` | Stdlib-only script that recomputes every number in `REPORT.md` and `FINDINGS.md` from `runs/` with no model calls |
 | `runs/confirm.sh`, `analysis_h3a.py`, `analysis_tests.py`, `scripts/{smoke_check,ids,merge_sets,fetch_oolong_test,freeze}` | Tooling for the proposed (unrun) confirmatory test: pipeline with a dev dry-run mode, H3a latent-mixture test (simulation-checked), the other tests (validated with `--dev`), positive-control gate |
 | `analysis_v3.py` | Pre-registered v3 analysis helpers: OOLONG official scoring, non-answer detection, sweep indicator (N ≥ 200); `_selfcheck` reproduces the dev numbers |
 | `extgen.py` | Converts established benchmarks (OOLONG-synth) into the gen layout |
@@ -44,6 +46,7 @@ only: one local model, small cells, and some thresholds chosen post hoc. No conf
 .venv/bin/python scripts/check_prompts.py # harness2 prompts are byte-identical to the pilots / frozen builders
 .venv/bin/python scripts/traps.py         # measurement-traps table
 .venv/bin/python analysis_v3.py           # self-check reproduces FINDINGS dev numbers
+python3 scripts/report_numbers.py          # stdlib-only: recomputes every number in REPORT.md from runs/
 ```
 
 ## Setup

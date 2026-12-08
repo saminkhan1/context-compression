@@ -1,7 +1,6 @@
 # Context Compression for Structured Agent Data
 
-Cut the tokens an AI agent spends on JSON, JSONL, CSV and TSV files without changing
-its answers. Two tools, one rule: **inline small data losslessly, query large data.**
+Cut the tokens an AI agent spends on JSON, JSONL, CSV and TSV files. Two tools, one rule: **inline small data losslessly, query large data.**
 
 - **Selector** ([`selector.py`](selector.py), [`hook.py`](hook.py)): for each file, it
   generates lossless candidate encodings, verifies each round-trips to the parsed
@@ -12,9 +11,13 @@ its answers. Two tools, one rule: **inline small data losslessly, query large da
   labelled description (shape, fields, types, two sample rows). The agent then answers
   with code against the real file instead of reading the rows.
 
+## Follow-up study: How a model reads a table
+
+**Read the follow-up report: [`paper/REPORT.md`](paper/REPORT.md)** (December 2026; exploratory, single local model: Inkling-2-Mini). It looks inside in-context reading across about 3,500 runs: what each row costs in reasoning tokens (~7 for count/max, ~10 for sum), how target salience switches an optional row-by-row re-check (36/48 ordinary vs 19/48 out-of-place; 9/12 vs 0/12 when absent, ~12x the cost), why counting needs written-out work while lookups don't, where reading and code break even (~35–45 rows, though the model still chose code 23/24 times on 16–24-row tables), and how a forced final answer rule doubles code mode's OOLONG semantic score (4.44 to 9.00/12). Every number recomputes offline via `python3 paper/scripts/report_numbers.py`.
+
 ## Evidence
 
-**Read the full write-up: [`bench/REPORT.md`](bench/REPORT.md)**, which covers the measurement traps that produced our first headline, the pre-registered results, failure analysis and recommendations. All numbers regenerate from a fresh clone without model calls (`bash bench/final_stats.sh`, `python bench/analysis.py bench/databench`).
+**Read the full write-up: [`bench/REPORT.md`](bench/REPORT.md)**, which covers the measurement traps that produced our first headline, the pre-registered results, failure analysis and recommendations, and see the independent adversarial review in [`paper/REVIEW.md`](paper/REVIEW.md) (December 2026) for corrections applied below. All numbers regenerate from a fresh clone without model calls (`bash bench/final_stats.sh`, `python bench/analysis.py bench/databench`).
 
 Everything here is claude-haiku-4-5 only, measured on the official
 [TOON retrieval benchmark](https://github.com/toon-format/toon/tree/main/benchmarks) (fresh seeds 9001-9003) and on
@@ -27,11 +30,10 @@ bootstraps over datasets.
 
 | Where | Accuracy with preview | Without | Tokens per question, with vs without |
 | --- | --- | --- | --- |
-| Six synthetic benchmark sets (n = 1,434) | 97.6% | 96.4% (+1.1 pp [+0.2, +2.1]) | 3,150 vs 6,156: **1.9x fewer** |
-| DataBench, real tables (n = 1,613) | **86.8%** | 81.0% (+5.8 pp [+4.0, +7.5]) | 7,096 vs 7,037: no saving |
+| Six synthetic benchmark sets (n = 1,434) | 97.6% | 96.4% (no detectable accuracy difference once duplicated clusters are handled: +1.1 pp [−0.1, +2.4] by dataset type) | 3,150 vs 6,156: **1.9x fewer** (1.74–2.06x) |
+| DataBench, real tables (n = 1,613) | **86.8%** | 81.0% (+5.8 pp overall; **75% of that gain is a compliance effect**: 109/1,613 no-preview answers ran no code. Where both ran code, +1.5 pp [+0.2, +2.8]) | 7,096 vs 7,037: no saving |
 
-So the preview saves tokens on synthetic files and raises accuracy on real tables. Names alone work as well as the
-fuller preview (+0.1 pp, 12% fewer tokens).
+So the preview halves tokens on synthetic files by replacing the first exploration turn, and on real tables stops the agent from answering from memory instead of running code. On one-shot scripts over synthetic sets, names alone matched the fuller preview (+0.1 pp, 12% fewer tokens); that ablation was not run with the agent or on DataBench.
 
 **Don't read big files into context.** Reading cost grows with file size; an agent's does not.
 
@@ -40,10 +42,10 @@ fuller preview (+0.1 pp, 12% fewer tokens).
 | 2,000-row-class files, thinking off | 97.5% at 3,047 tok/Q | 61.9% at 51,754 | **17x fewer tokens** (interval 5-31x; depends on size) |
 | ≤100-row files, thinking off (n = 717) | 97.6% | 64.6% | 1.7x fewer tokens |
 | ≤100-row files, **thinking on** (n = 239) | 97.1% at 3,276 | 95.0% at 6,346 | accuracy gap not detectable (+2.1 pp [-1.8, +6.9]) |
-| Small real tables ≤10k tokens (n = 166) | 88.0% | 52.4% | same token cost; 42 of 70 DataBench tables are too big to read into a 200k window at all |
+| Small real tables ≤10k tokens, thinking off (n = 166) | 88.0% | 52.4% | same token cost; thinking off on reading; 42 of 70 DataBench tables are too big to read into a 200k window at all |
 | ≤100-row files, thinking off, **vs JSON** (n = 239, seed 9001) | 97.1% at 3,276 | pretty JSON 61.9% at 9,026; compact JSON 59.8% at 6,128 | 2.7x / 1.9x fewer tokens; TOON (63.6% at 5,385) is not distinguishably more accurate than pretty JSON |
 
-Reading the large files as JSON would cost an estimated 87k (pretty) or 57k (compact) tokens per question against TOON's 52k and the agent's 3k (offline estimate; JSON accuracy was measured on small files only). Thinking-on reading was not tested on large files, so the large-file accuracy gap is against thinking-off reading.
+Reading the large files as JSON would cost an estimated 87k (pretty) or 57k (compact) tokens per question against TOON's 52k and the agent's 3k (offline estimate; JSON accuracy was measured on small files only). Thinking-on reading was not tested on large files on Haiku, so the large-file accuracy gap is against thinking-off reading. In an exploratory pilot on Inkling-2-Mini (which always reasons), reading got 15/16 large-file questions right vs 16/16 for the agent, at 30x the tokens — so the robust case against reading large files is **cost and context-window feasibility**, not accuracy. Also note that the pre-registered Holm correction was not applied in `bench/final_stats.sh` (see [`paper/REVIEW.md`](paper/REVIEW.md) §1.3).
 
 **Not robust: one-shot code.** A single script with no repair step matches the agent on the synthetic sets (98.0% at
 1,242 tok/Q) but loses 7.5 pp on DataBench (79.3% vs 86.8%), where scripts crash on column names.
